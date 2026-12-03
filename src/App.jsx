@@ -57,7 +57,7 @@ const defaultForm = {
   symbol: "", type: "BUY", profit: "", note: "",
   date: new Date().toISOString().split("T")[0],
   openTime: "", strategy: "", account: "",
-  setupQuality: "", psychology: "",
+  setupQuality: "", psychology: "", trendAlignment: "",
   images: [], entryNote: "", entryImages: [],
   stopLoss: "", takeProfit: "", maxRR: "", maxFavorableRR: "", maxAdverseExcursion: "",
 }

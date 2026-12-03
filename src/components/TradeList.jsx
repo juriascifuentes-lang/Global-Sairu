@@ -37,6 +37,8 @@ const fmtDate = (dateStr, id) => {
 
 const setupLabels = { malo: "Setup Malo", bueno: "Setup Bueno", perfecto: "Setup Perfecto" }
 const setupColors = { malo: "#f87171", bueno: "#94a3b8", perfecto: "#10b981" }
+const trendLabels = { favor: "A favor de Tendencia", contra: "Contratendencia" }
+const trendColors = { favor: "#10b981", contra: "#f59e0b" }
 
 function TradeViewModal({ trade, onClose, showPct, accountSizeMap }) {
   const profit = Number(trade.profit || 0)
@@ -138,6 +140,23 @@ function TradeViewModal({ trade, onClose, showPct, accountSizeMap }) {
               border: `1px solid ${setupColor}40`, width: "fit-content",
             }}>
               {setupLabel}
+            </span>
+          </div>
+        )}
+
+        {/* Trend alignment */}
+        {trendLabels[trade.trendAlignment] && (
+          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "10px", color: "var(--text-muted)", fontWeight: "700", textTransform: "uppercase", letterSpacing: "0.12em" }}>
+              Tendencia
+            </span>
+            <span style={{
+              display: "inline-block", fontSize: "12px", fontWeight: "700",
+              padding: "5px 14px", borderRadius: "999px",
+              background: `${trendColors[trade.trendAlignment]}18`, color: trendColors[trade.trendAlignment],
+              border: `1px solid ${trendColors[trade.trendAlignment]}40`, width: "fit-content",
+            }}>
+              {trendLabels[trade.trendAlignment]}
             </span>
           </div>
         )}

@@ -357,6 +357,17 @@ export function TradeForm({ form, setForm, onAddTrade, isEditing, accounts, stra
             ]}
           />
         </div>
+        <div>
+          {label("Tendencia")}
+          <ToggleGroup
+            value={form.trendAlignment || ""}
+            onChange={(v) => setForm({ ...form, trendAlignment: v })}
+            options={[
+              { value: "favor",  label: "A favor de Tendencia", color: "#10b981" },
+              { value: "contra", label: "Contratendencia",      color: "#f59e0b" },
+            ]}
+          />
+        </div>
       </div>
 
       {divider}
