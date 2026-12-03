@@ -315,10 +315,10 @@ function MultiSelectDropdown({ label, color, options, selected, onToggle, onClea
 const ROW_HEIGHT = 58
 
 const gridCols = (showAccountCol, showMaxRR) => {
-  if (showAccountCol && showMaxRR) return "28px 140px 1fr 90px 110px 110px 1fr 70px 70px 150px"
-  if (showAccountCol)              return "28px 140px 1fr 90px 110px 110px 1fr 150px"
-  if (showMaxRR)                   return "28px 140px 1fr 90px 110px 1fr 70px 70px 150px"
-  return "28px 140px 1fr 90px 110px 1fr 150px"
+  if (showAccountCol && showMaxRR) return "28px 140px 1fr 90px 110px 125px 110px 1fr 70px 70px 150px"
+  if (showAccountCol)              return "28px 140px 1fr 90px 110px 125px 110px 1fr 150px"
+  if (showMaxRR)                   return "28px 140px 1fr 90px 110px 125px 1fr 70px 70px 150px"
+  return "28px 140px 1fr 90px 110px 125px 1fr 150px"
 }
 
 function RowCheckbox({ checked, onChange }) {
@@ -415,6 +415,22 @@ function TradeRow({ ariaAttributes, index, style, trades, showAccountCol, showMa
           }
           return `${isWin ? "+" : ""}$${Math.abs(profit).toFixed(2)}`
         })()}
+      </div>
+
+      {/* Trend alignment */}
+      <div>
+        {trendLabels[trade.trendAlignment] ? (
+          <span style={{
+            fontSize: "10px", fontWeight: "700",
+            padding: "3px 8px", borderRadius: "999px",
+            background: `${trendColors[trade.trendAlignment]}18`,
+            border: `1px solid ${trendColors[trade.trendAlignment]}40`,
+            color: trendColors[trade.trendAlignment],
+            whiteSpace: "nowrap", display: "inline-block",
+          }}>
+            {trade.trendAlignment === "favor" ? "A favor" : "Contratendencia"}
+          </span>
+        ) : <span style={{ color: "var(--text-muted)", fontSize: "12px" }}>—</span>}
       </div>
 
       {/* Account (solo en vista "todas las cuentas") */}
@@ -890,6 +906,7 @@ export function TradeList({
           <div>Activo</div>
           <div>Tipo</div>
           <div>Resultado</div>
+          <div>Tendencia</div>
           {showAccountCol && <div>Cuenta</div>}
           <div>Notas</div>
           {showMaxRR && <div style={{ color: "#f59e0b" }}>RR Fav</div>}
