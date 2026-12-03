@@ -26,6 +26,8 @@ const divider = (
 
 const MAX_IMAGES = 10
 
+const SYMBOLS = ["MNQ", "NQ"]
+
 function ImageZone({ images = [], onChange }) {
   const inputRef = useRef()
   const [dragging, setDragging] = useState(false)
@@ -186,7 +188,13 @@ export function TradeForm({ form, setForm, onAddTrade, isEditing, accounts, stra
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
         <div>
           {label("Símbolo")}
-          <input placeholder="BTCUSD" value={form.symbol} onChange={(e) => setForm({ ...form, symbol: e.target.value.toUpperCase() })} style={inputStyle} />
+          <select value={form.symbol} onChange={(e) => setForm({ ...form, symbol: e.target.value })} style={inputStyle}>
+            <option value="">Seleccionar</option>
+            {SYMBOLS.map((s) => <option key={s} value={s}>{s}</option>)}
+            {form.symbol && !SYMBOLS.includes(form.symbol) && (
+              <option value={form.symbol}>{form.symbol}</option>
+            )}
+          </select>
         </div>
         <div>
           {label("Dirección")}
