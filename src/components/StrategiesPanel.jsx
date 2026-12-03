@@ -1,4 +1,24 @@
-import { useState } from "react"
+import { useState, useRef, useLayoutEffect } from "react"
+
+// Textarea que crece en altura para mostrar todo el texto sin scroll
+function AutoTextarea({ value, style, ...props }) {
+  const ref = useRef(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    el.style.height = "auto"
+    el.style.height = `${el.scrollHeight + 2}px`
+  }, [value])
+  return (
+    <textarea
+      ref={ref}
+      rows={1}
+      value={value}
+      style={{ ...style, resize: "none", overflow: "hidden", lineHeight: "1.45", display: "block" }}
+      {...props}
+    />
+  )
+}
 
 const inputStyle = {
   background: "var(--inner-bg)",
@@ -117,7 +137,7 @@ export function StrategiesPanel({ strategies, onCreateStrategy, onDeleteStrategy
 
       {/* Form */}
       {showForm && (
-        <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-card)", borderRadius: "20px", padding: "24px", maxWidth: "520px" }}>
+        <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-card)", borderRadius: "20px", padding: "24px", maxWidth: "900px" }}>
           <h3 style={{ margin: "0 0 20px", fontSize: "15px", fontWeight: "700", color: "var(--text-1)" }}>
             {editingId != null ? "Editar estrategia" : duplicating ? "Duplicar estrategia" : "Nueva estrategia"}
           </h3>
@@ -134,7 +154,7 @@ export function StrategiesPanel({ strategies, onCreateStrategy, onDeleteStrategy
 
           <div style={{ marginBottom: "14px" }}>
             <label style={labelStyle}>Descripción (opcional)</label>
-            <input
+            <AutoTextarea
               style={inputStyle}
               placeholder="Breve descripción..."
               value={form.description}
@@ -146,9 +166,9 @@ export function StrategiesPanel({ strategies, onCreateStrategy, onDeleteStrategy
             <label style={labelStyle}>Reglas del checklist</label>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               {form.rules.map((rule, i) => (
-                <div key={i} style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <div style={{ width: "3px", height: "36px", borderRadius: "999px", background: "#10b981", flexShrink: 0 }} />
-                  <input
+                <div key={i} style={{ display: "flex", alignItems: "stretch", gap: "8px" }}>
+                  <div style={{ width: "3px", borderRadius: "999px", background: "#10b981", flexShrink: 0 }} />
+                  <AutoTextarea
                     style={{ ...inputStyle, flex: 1 }}
                     placeholder="Describe la regla..."
                     value={rule}
